@@ -13,6 +13,7 @@ import { projectCard } from './panels/project.mjs';
 import { stats } from './panels/stats.mjs';
 import { button, footer, sectionBar } from './panels/extras.mjs';
 import { projectFile, readme } from './readme.mjs';
+import { reach } from './traffic.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const icons = JSON.parse(readFileSync(new URL('./icons.json', import.meta.url), 'utf8'));
@@ -85,6 +86,17 @@ async function fetchData() {
 }
 
 const data = await fetchData();
+// Traffic needs push access to every repo; the workflow passes a TRAFFIC_TOKEN for that.
+Object.assign(
+  data,
+  await reach({
+    owner: cfg.login,
+    repos: Object.keys(data.repos),
+    token: token(),
+    trafficToken: process.env.TRAFFIC_TOKEN || token(),
+    file: `${root}data/traffic.json`,
+  }),
+);
 for (const p of cfg.projects) {
   if (!data.repos[p.repo]) throw new Error(`Project "${p.repo}" is not one of your public repos. Fix scripts/config.mjs.`);
 }
@@ -112,4 +124,8 @@ writeFileSync(`${root}README.md`, readme(cfg, data));
 
 console.log(`Built ${Object.keys(files).length} images (${(bytes / 1024).toFixed(0)} KB) + README.md`);
 console.log(`  ${data.contributions} contributions · ${data.activeDays} active days · ${data.longestStreak}d streak · ${data.stars} stars · ${data.publicRepos} repos`);
+console.log(`  ${data.downloads} release downloads · ${data.views} repo views + ${data.clones} clones since ${data.since}`);
+if (data.trafficDenied) {
+  console.warn(`  ! traffic unreadable for ${data.trafficDenied}/${data.trafficDenied + data.trafficOk} repos (token lacks push access); kept stored history`);
+}
 console.log(`  languages: ${data.languages.slice(0, 6).map((l) => l.name).join(', ')}`);

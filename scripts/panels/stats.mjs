@@ -7,18 +7,33 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 
 export function stats(cfg, data) {
   const fmt = (v) => v.toLocaleString('en-US');
-  const metrics = [
-    { v: fmt(data.contributions), l: 'contributions · 12 mo' },
-    { v: fmt(data.activeDays), l: 'active days' },
-    { v: `${fmt(data.longestStreak)}d`, l: 'longest streak' },
-    { v: fmt(data.stars), l: 'stars earned' },
+  const sinceLabel = data.since
+    ? new Date(`${data.since}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+    : 'today';
+  // Two rows of three: activity on top, reach across every public repo below.
+  const rows = [
+    [
+      { v: fmt(data.contributions), l: 'contributions · 12 mo' },
+      { v: fmt(data.activeDays), l: 'active days' },
+      { v: `${fmt(data.longestStreak)}d`, l: 'longest streak' },
+    ],
+    [
+      { v: fmt(data.stars), l: 'total stars' },
+      { v: fmt(data.downloads), l: 'total downloads' },
+      { v: fmt(data.views), l: `repo views · since ${sinceLabel}` },
+    ],
   ];
-  const colW = (W - 64) / metrics.length;
-  const top = metrics
-    .map(
-      (m, i) => `
-  <text x="${n(32 + i * colW)}" y="108" font-size="30" font-weight="800" letter-spacing="-.5" fill="url(#num)">${esc(m.v)}</text>
-  <text x="${n(32 + i * colW)}" y="127" font-family="${MONO}" font-size="10.5" fill="${C.dim}" letter-spacing=".6">${esc(m.l.toUpperCase())}</text>`,
+  const metrics = rows.flat();
+  const colW = (W - 64) / 3;
+  const top = rows
+    .map((row, ri) =>
+      row
+        .map(
+          (m, i) => `
+  <text x="${n(32 + i * colW)}" y="${108 + ri * 62}" font-size="30" font-weight="800" letter-spacing="-.5" fill="url(#num)">${esc(m.v)}</text>
+  <text x="${n(32 + i * colW)}" y="${127 + ri * 62}" font-family="${MONO}" font-size="10.5" fill="${C.dim}" letter-spacing=".6">${esc(m.l.toUpperCase())}</text>`,
+        )
+        .join(''),
     )
     .join('');
 
@@ -31,7 +46,7 @@ export function stats(cfg, data) {
   const cut = [0.4, 0.7, 0.92].map((q) => active[Math.min(active.length - 1, Math.floor(active.length * q))] ?? 0);
   const levelOf = (c) => (c <= 0 ? 0 : c <= cut[0] ? 1 : c <= cut[1] ? 2 : c <= cut[2] ? 3 : 4);
   const gx = n((W - weeks.length * pitch) / 2 + pitch / 2);
-  const gy = 178;
+  const gy = 178 + 62;
   let grid = '';
   let labels = '';
   let lastMonth = -1;

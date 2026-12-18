@@ -42,7 +42,7 @@ export function readme(cfg, data) {
 
 ${rows.map((r) => `<p align="center">\n  ${r}\n</p>`).join('\n\n')}
 
-<img src="assets/stats.svg" width="100%" alt="${attr(`GitHub activity: ${data.contributions} contributions in the last 12 months, ${data.activeDays} active days, longest streak ${data.longestStreak} days, ${data.stars} stars earned.`)}">
+<img src="assets/stats.svg" width="100%" alt="${attr(`GitHub activity: ${data.contributions} contributions in the last 12 months, ${data.activeDays} active days, longest streak ${data.longestStreak} days, ${data.stars} stars, ${data.downloads} release downloads and ${data.views} repo views across all public repos.`)}">
 
 <img src="assets/footer.svg" width="100%" alt="${attr(cfg.motto)}">
 
@@ -66,6 +66,12 @@ ${cfg.stack.map((r) => `- **${r.label}**: ${r.items.map((i) => i.name).join(', '
 **Featured projects**
 
 ${cfg.projects.map((p) => `- [${p.title}](${repoUrl(p.repo)}): ${p.desc}`).join('\n')}
+
+**Reach across all public repos**
+
+- ${data.stars.toLocaleString('en-US')} stars
+- ${data.downloads.toLocaleString('en-US')} release downloads
+- ${data.views.toLocaleString('en-US')} repo views (tracked since ${data.since})
 
 **Links**
 

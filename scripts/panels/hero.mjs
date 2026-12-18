@@ -82,7 +82,8 @@ export function hero(cfg, data) {
   const orb = orbits(cfg.orbit);
   const lines = wrap(cfg.tagline, 50);
   const fmt = (v) => v.toLocaleString('en-US');
-  const statline = `${fmt(data.contributions)} contributions this year  ·  ${fmt(data.stars)} stars  ·  ${fmt(data.publicRepos)} public repos`;
+  const short = (v) => (v >= 1000 ? `${(v / 1000).toFixed(v >= 100000 ? 0 : 1).replace(/\.0$/, '')}k` : String(v));
+  const statline = `${fmt(data.contributions)} contributions this year  ·  ${fmt(data.stars)} stars  ·  ${short(data.downloads)} downloads  ·  ${fmt(data.publicRepos)} public repos`;
 
   const defs = `
   <linearGradient id="name" gradientUnits="userSpaceOnUse" x1="${x}" y1="0" x2="460" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#ddd6fe"/><stop offset="1" stop-color="#67e8f9"/></linearGradient>
