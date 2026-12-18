@@ -3,10 +3,24 @@ import { glyph } from '../glyphs.mjs';
 
 const CW = 410, CH = 190;
 
+// Small "glyph + number" counters, right-aligned in the card's top row (first item rightmost).
+function counters(items) {
+  let right = CW - 24;
+  let out = '';
+  for (const it of items.filter(Boolean)) {
+    const label = it.value.toLocaleString('en-US');
+    const textW = label.length * 7.4;
+    out += `${glyph(it.glyph, { x: n(right - textW - 19), y: 23.5, size: 14, color: it.color })}<text x="${right}" y="35" text-anchor="end" font-family="${MONO}" font-size="12" font-weight="700" fill="${it.color}">${label}</text>`;
+    right = n(right - textW - 19 - 16);
+  }
+  return out;
+}
+
 export function projectCard(p, live, seed) {
   const a = C[p.accent] ?? C.cyan;
   const lang = live?.language;
   const stars = live?.stars ?? 0;
+  const downloads = live?.downloads ?? 0;
   const lines = wrap(p.desc, 55).slice(0, 3);
 
   let tx = 24;
@@ -33,7 +47,10 @@ export function projectCard(p, live, seed) {
   <circle cx="${CW - 20}" cy="14" r="130" fill="url(#corner)"/>
   <rect class="comet" x="0" y="0" width="90" height="2.5" fill="url(#cm)"/>
   ${lang ? `<circle cx="29" cy="30.5" r="4.5" fill="${visible(lang.color ?? '#8b93b8')}"/><text x="40" y="34.5" font-family="${MONO}" font-size="11" fill="${C.mute}">${esc(lang.name)}</text>` : ''}
-  ${stars > 0 ? `${glyph('star', { x: CW - 24 - 14 - String(stars).length * 7.4 - 5, y: 23.5, size: 14, color: C.amber })}<text x="${CW - 24}" y="35" text-anchor="end" font-family="${MONO}" font-size="12" font-weight="700" fill="${C.amber}">${stars}</text>` : ''}
+  ${counters([
+    stars > 0 && { glyph: 'star', value: stars, color: C.amber },
+    downloads > 0 && { glyph: 'download', value: downloads, color: C.green },
+  ])}
   <text x="24" y="70" font-size="18.5" font-weight="700" fill="${C.text}">${esc(p.title)}</text>
   ${lines.map((l, i) => `<text x="24" y="${94 + i * 18}" font-size="12.5" fill="${C.mute}">${esc(l)}</text>`).join('')}
   ${tags}

@@ -31,7 +31,7 @@
   <a href="https://github.com/PriyanshuGeTRekT/frontend-namanpuja"><img src="assets/project-frontend-namanpuja.svg" width="49%" alt="namanpuja.com: Production booking platform for Vedic pujas: a Next.js storefront, an Express + TypeScript API, an admin console and a CRM that syncs every booking."></a>
 </p>
 
-<img src="assets/stats.svg" width="100%" alt="GitHub activity: 1816 contributions in the last 12 months, 177 active days, longest streak 21 days, 101 stars, 12399 release downloads and 2495 repo views across all public repos.">
+<img src="assets/stats.svg" width="100%" alt="GitHub activity: 1816 contributions in the last 12 months, 177 active days, longest streak 21 days, 101 stars and 12400 release downloads across 26 public repos.">
 
 <img src="assets/footer.svg" width="100%" alt="Building systems, not just projects.">
 
@@ -69,11 +69,10 @@ I build LLM agents that cite their sources, the evals and tracing that keep them
 - [Lead Research Agent](https://github.com/PriyanshuGeTRekT/AI-Lead-Generation-Research-Agent-): Supervisor multi-agent pipeline for B2B lead research: multi-source search, LLM scoring and enrichment, then human review before any outreach.
 - [namanpuja.com](https://github.com/PriyanshuGeTRekT/frontend-namanpuja): Production booking platform for Vedic pujas: a Next.js storefront, an Express + TypeScript API, an admin console and a CRM that syncs every booking.
 
-**Reach across all public repos**
+**Totals across all public repos**
 
 - 101 stars
-- 12,399 release downloads
-- 2,495 repo views (tracked since 2026-12-03)
+- 12,400 release downloads
 
 **Links**
 

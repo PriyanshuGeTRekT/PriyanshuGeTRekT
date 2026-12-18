@@ -7,10 +7,7 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 
 export function stats(cfg, data) {
   const fmt = (v) => v.toLocaleString('en-US');
-  const sinceLabel = data.since
-    ? new Date(`${data.since}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
-    : 'today';
-  // Two rows of three: activity on top, reach across every public repo below.
+  // Two rows of three: activity on top, totals across every public repo below.
   const rows = [
     [
       { v: fmt(data.contributions), l: 'contributions · 12 mo' },
@@ -20,7 +17,7 @@ export function stats(cfg, data) {
     [
       { v: fmt(data.stars), l: 'total stars' },
       { v: fmt(data.downloads), l: 'total downloads' },
-      { v: fmt(data.views), l: `repo views · since ${sinceLabel}` },
+      { v: fmt(data.publicRepos), l: 'public repos' },
     ],
   ];
   const metrics = rows.flat();
