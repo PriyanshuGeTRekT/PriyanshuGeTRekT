@@ -31,7 +31,7 @@
   <a href="https://github.com/PriyanshuGeTRekT/frontend-namanpuja"><img src="assets/project-frontend-namanpuja.svg" width="49%" alt="namanpuja.com: Production booking platform for Vedic pujas: a Next.js storefront, an Express + TypeScript API, an admin console and a CRM that syncs every booking."></a>
 </p>
 
-<img src="assets/stats.svg" width="100%" alt="GitHub activity: 2187 contributions in the last 12 months, 181 active days, longest streak 21 days, 113 stars and 15743 release downloads across 36 public repos.">
+<img src="assets/stats.svg" width="100%" alt="GitHub activity: 2217 contributions in the last 12 months, 182 active days, longest streak 21 days, 116 stars and 16657 release downloads across 40 public repos.">
 
 <img src="assets/footer.svg" width="100%" alt="Building systems, not just projects.">
 
@@ -71,8 +71,8 @@ I build LLM agents that cite their sources, the evals and tracing that keep them
 
 **Totals across all public repos**
 
-- 113 stars
-- 15,743 release downloads
+- 116 stars
+- 16,657 release downloads
 
 **Links**
 
